@@ -1,0 +1,18 @@
+name: 问题复现 / Problem report
+description: 描述一个可复现的提取、重定向、控制或仿真问题
+title: "[问题] "
+body:
+  - type: input
+    id: stage
+    attributes:
+      label: 所在环节和环境
+      description: 提取、重定向、平衡或复现；列出 OS 与关键依赖版本
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 最小复现、预期与实际
+      description: 优先使用合成或有许可的数据；请去掉凭据、本地绝对路径及私人素材
+    validations:
+      required: true

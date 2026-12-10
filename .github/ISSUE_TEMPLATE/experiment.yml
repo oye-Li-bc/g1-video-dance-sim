@@ -1,0 +1,18 @@
+name: 可复查实验 / Experiment
+description: 提交假设、对照结果或负结果
+title: "[实验] "
+body:
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: 假设、基线、唯一改动
+      description: 两次实验保持哪些条件一致？区别是什么？
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 结果与证据
+      description: 贴可合法分享的最小例子、命令、指标单位、观察和未验证项
+    validations:
+      required: true
