@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="310" viewBox="0 0 1120 310" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="title description">
+<title id="title">Motion from video to simulation</title><desc id="description">Three diagram panels show a filmed pose, a joint skeleton and a simulated humanoid with feet on a ground plane.</desc>
+<defs>
+ <linearGradient id="board" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#122A27"/><stop offset="1" stop-color="#0C1918"/></linearGradient>
+ <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#E4F0E9"/><stop offset="1" stop-color="#8EB6A7"/></linearGradient>
+ <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#83A497" stroke-opacity=".11" stroke-width="1"/></pattern>
+ <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#749888" opacity=".32"/></pattern>
+ <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l7 4-7 4" fill="none" stroke="#A7E3BA" stroke-width="1.3"/></marker>
+ <g id="pose" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 1v17m-32 10L0 18l31 6m-63 4L-57 52l-10-25M31 24l25-22 14-23M0 18l-5 50m-18 5l18-5 18 6m-36-1l-10 35-26 35m72-69 16 32 2 36"/></g>
+</defs>
+<rect x="1" y="1" width="1118" height="308" rx="21" fill="url(#board)" stroke="#355950" stroke-width="2"/>
+<path d="M29 42H1091M29 264H1091" stroke="#546F65" opacity=".62"/>
+<g font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3">
+ <text x="31" y="28" fill="#C3F2C7">MOTION COMMONS</text>
+ <text x="1089" y="28" text-anchor="end" fill="#A8BEAF">VIDEO TO HUMANOID</text>
+</g>
+<g fill="#0B1B19" stroke="#35594F"><rect x="31" y="61" width="320" height="182" rx="12"/><rect x="400" y="61" width="320" height="182" rx="12"/><rect x="769" y="61" width="320" height="182" rx="12"/></g>
+<g fill="url(#grid)"><rect x="32" y="62" width="318" height="180" rx="11"/><rect x="401" y="62" width="318" height="180" rx="11"/></g>
+<rect x="770" y="62" width="318" height="180" rx="11" fill="url(#dots)"/>
+<g fill="none" stroke="#A7E3BA" stroke-width="1.7" marker-end="url(#arrow)"><path d="M359 149h32"/><path d="M728 149h32"/></g>
+<path d="M82 111V83h28m159 0h28v28M82 190v28h28m187-28v28h-28" fill="none" stroke="#98CCAE" stroke-width="2.3"/>
+<path d="M85 220h207" stroke="#739187" opacity=".52" stroke-dasharray="5 7"/>
+<g transform="translate(188 108) scale(.72)" stroke="#638578" stroke-width="15" opacity=".3"><use xlink:href="#pose" transform="translate(-23 1) rotate(-11)"/><use xlink:href="#pose" transform="translate(33 6) rotate(13)"/></g>
+<g transform="translate(190 108) scale(.72)" stroke="#D2E8CB" stroke-width="17"><use xlink:href="#pose"/><circle cy="-9" r="13" fill="#D2E8CB" stroke="none"/></g>
+<circle cx="106" cy="98" r="4.5" fill="#CBF3BB"/><path d="M118 98h22" stroke="#789B8C" stroke-width="2"/>
+<g transform="translate(558 108) scale(.72)">
+ <use xlink:href="#pose" stroke="#A4E9BF" stroke-width="4"/>
+ <circle cy="-9" r="12" fill="none" stroke="#A4E9BF" stroke-width="3"/>
+ <g fill="#D3F7C1" stroke="#153832" stroke-width="2">
+ <circle cx="0" cy="18" r="5.5"/><circle cx="-32" cy="28" r="5.5"/><circle cx="-57" cy="52" r="5.5"/><circle cx="-67" cy="27" r="5.5"/><circle cx="31" cy="24" r="5.5"/><circle cx="56" cy="2" r="5.5"/><circle cx="70" cy="-21" r="5.5"/><circle cx="-5" cy="68" r="5.5"/><circle cx="-23" cy="73" r="5.5"/><circle cx="13" cy="74" r="5.5"/><circle cx="-33" cy="108" r="5.5"/><circle cx="-59" cy="143" r="5.5"/><circle cx="29" cy="106" r="5.5"/><circle cx="31" cy="142" r="5.5"/>
+ </g>
+ <path d="M-87 148H90M0-30v185" fill="none" stroke="#74A291" stroke-width="1.5" stroke-dasharray="4 6" opacity=".76"/>
+</g>
+<g fill="none" stroke="#7EC8A3" opacity=".55"><path d="M809 207h243m-222 9h200m-178 9h156"/><path d="M866 229l35-32m90 32-35-32m-29 32v-32"/></g>
+<g transform="translate(928 108) scale(.73)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M-22 67l-14 40-24 35m78-74 15 39 2 35M-30 25l-27 26-11-25m99-2L58 2l12-23" stroke="#244840" stroke-width="21"/>
+ <path d="M-22 67l-14 40-24 35m78-74 15 39 2 35M-30 25l-27 26-11-25m99-2L58 2l12-23" stroke="url(#shell)" stroke-width="14"/>
+ <path d="M-30 25L-13 15h27l17 11-10 38-19 7-21-7z" fill="url(#shell)" stroke="#527E70" stroke-width="3"/>
+ <path d="M-18 66l18 7 19-7-7 14h-25z" fill="#81A397" stroke="#35574E" stroke-width="3"/>
+ <rect x="-13" y="-21" width="27" height="28" rx="9" fill="url(#shell)" stroke="#527E70" stroke-width="3"/>
+ <path d="M-9-11H10" stroke="#22433A" stroke-width="5"/>
+ <path d="M-72 147h24m72 0h26" stroke="#A8DEAC" stroke-width="8"/>
+ <g fill="#345D51" stroke="#B5D9C4" stroke-width="2"><circle cx="-57" cy="51" r="7"/><circle cx="58" cy="2" r="7"/><circle cx="-36" cy="107" r="8"/><circle cx="33" cy="107" r="8"/></g>
+</g>
+<g font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2.3">
+ <text x="31" y="287" fill="#C3F2C7">01<tspan fill="#B6C9C0">  REFERENCE</tspan></text>
+ <text x="400" y="287" fill="#C3F2C7">02<tspan fill="#B6C9C0">  POSE</tspan></text>
+ <text x="769" y="287" fill="#C3F2C7">03<tspan fill="#B6C9C0">  SIMULATE</tspan></text>
+</g>
+</svg>

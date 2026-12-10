@@ -1,33 +1,43 @@
-# 视频 → 人形机器人：一起把动作跑通
+# 视频 → 人形机器人
 
-这里是一个面向中文和英文贡献者的技术协作仓库。我们把「让人形机器人学会视频里的动作」拆成可复现、能分工的小问题：姿态提取、骨架映射、足地接触、平衡与仿真验证。**不需要真机，有一个可复现的失败案例就是贡献。**
+**一个一起复现、比较和修正人形机器人动作的公开社区。** 从视频里的姿态，到机器人脚下的接触，每次解决一个能验证的小问题。没有真机也能加入。
 
-[提一个问题](https://github.com/oye-Li-bc/g1-video-dance-sim/issues/new/choose) · [开启讨论](https://github.com/oye-Li-bc/g1-video-dance-sim/discussions) · [领取任务](docs/ROADMAP.md) · [贡献指南](CONTRIBUTING.md)
+- **[参与讨论](https://github.com/oye-Li-bc/g1-video-dance-sim/discussions)** · 交流方法和卡点
+- **[报告问题](https://github.com/oye-Li-bc/g1-video-dance-sim/issues/new/choose)** · 分享能复现的失败或对照实验
+- **[做第一个任务](https://github.com/oye-Li-bc/g1-video-dance-sim/issues/1)** · 用合成数据验证位移，不用真机
 
-## 我现在可以做什么？
+![动作模仿流程：视频参考 → 提取人体姿态 → 人形机器人仿真](docs/assets/community-hero.svg)
 
-| 你遇到的卡点 | 适合的贡献 | 第一份证据 |
-| --- | --- | --- |
-| 视频里手脚遮挡、关节抖动 | 比较两种姿态提取设置 | 同一帧的关节轨迹或误差曲线 |
-| 动作映射后脚滑或脚穿地 | 提一个重定向失败样例 | 坐标系、接触帧和脚底位移 |
-| 看起来像原舞，但机器人摔倒或越跳越远 | 对照控制、接触或姿态参数 | 一次只改一个变量，报告倒地帧和末帧距离 |
-| 别人跑不出来 | 验证或精简复现路径 | OS、依赖版本、命令和错误首行 |
+## 从你卡住的地方加入
 
-**还没形成假设？** 在 Discussions 提问。**已有最小复现或对照结果？** 开 Issue，并贴上数据来源和实验配置。
+- **看不清动作**：人物遮挡、关节抖动。用同一段视频比较姿态提取结果。
+- **动作映射后失真**：脚滑、穿地或姿态变形。发一个最小失败片段，标出接触帧和坐标系。
+- **能跟动作却站不稳**：摔倒、转向或漂移。固定参考动作，只改一个条件，比较倒地帧和末帧位移。
 
-## 第一个案例：宇树 G1 舞蹈仿真
+想先交流想法，去 [Discussions](https://github.com/oye-Li-bc/g1-video-dance-sim/discussions)；已经有复现或对照结果，开 [Issue](https://github.com/oye-Li-bc/g1-video-dance-sim/issues/new/choose)。不确定做什么，可以先领 [合成数据样例 #1](https://github.com/oye-Li-bc/g1-video-dance-sim/issues/1)，不用下载机器人模型。其他待做方向在[路线图](docs/ROADMAP.md)。
 
-**视频 → GVHMR 姿态 → GMR 动作重定向 → Colab 策略训练 → MuJoCo 本地验证。** 验证范围仅为仿真。v1 在约 1.22 s 触发倒地判定；同一段约 15 s 的晚期回放中，v4 和 v5 都没有触发倒地判定，距各自起跳点的末帧水平位移由 **1.33 m → 0.17 m**。这是首末帧直线位移，不是全程最大漂移，也不是实机性能。[测量定义](docs/METRICS.md)。
+## 案例 01 · 宇树 G1 跳舞仿真
 
-![G1 仿真案例图](docs/assets/cover.png)
+一段约 15 秒的参考舞蹈。第一版在约 **1.22 秒**触发倒地判定；后续 v4、v5 都跳完全段。加入位置和朝向反馈后，**末帧离各自起点的水平距离从 1.33 米降到 0.17 米**。这是两次仿真回放的首末帧位移，不是全程最大偏差，也不是实机成绩。
 
-## 验证已归档的数据
+[看案例画面](docs/assets/cover.png)　·　[看指标怎么算](docs/METRICS.md)
 
-```text
+<details>
+<summary>本地验证命令与素材边界</summary>
+
+```bash
 python scripts/check.py compare "<v4 rollout.npz>" "<v5 rollout.npz>"
 python scripts/check.py smoke "<兼容的本地项目目录>"
 ```
 
-第一个命令需要 NumPy 和已有回放；第二个需要可合法取得的本地项目及其 G1 模型、Python 和 MuJoCo 环境。冒烟测试只验证合成动作的仿真链路，不要求基线站稳。仓库尚不包含原始训练工程、轨迹、权重、模型网格或媒体；没有原工程也可以从讨论、接口设计和合成数据议题参与。
+第一条需要 NumPy 和已有回放；第二条需要可合法取得的本地项目、模型与 MuJoCo 环境。冒烟测试只检验流程能否跑通，不要求基线站稳。当前仓库不提供训练工程、原始轨迹、权重、模型网格或媒体。
 
-**许可状态：** 仓库可公开阅读，尚未为代码指定开源许可。[许可与第三方边界](THIRD_PARTY.md)。公开可见不等于授权复用或分发；如果贡献依赖第三方内容，请先开讨论明确权属和可用范围。
+</details>
+
+## 贡献 / Contribute
+
+讨论用中文或英文都可以。提 PR 前，先看[贡献指南](CONTRIBUTING.md)，标清复现条件、数据来源和变更前后的结果。
+
+**English:** A community for reproducible video-to-humanoid motion, from pose extraction and retargeting to contact, balance, and simulation. Start with the [first issue](https://github.com/oye-Li-bc/g1-video-dance-sim/issues/1) or bring a failure case to [Discussions](https://github.com/oye-Li-bc/g1-video-dance-sim/discussions). No real robot is needed.
+
+代码尚未指定开源许可。公开可见不等于授权复用或分发，见[许可和第三方素材边界](THIRD_PARTY.md)。
